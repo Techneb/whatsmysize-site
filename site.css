@@ -28,6 +28,9 @@ p { margin: 0; }
 .kicker { font: 700 13px/1.35 var(--font); text-transform: uppercase; letter-spacing: 0.09em; color: var(--tint); }
 
 /* Nav */
+.nav-start { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.back-alephb { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font: 700 15px/1 var(--display); color: var(--muted); text-decoration: none; }
+.back-alephb:hover { color: var(--fg); }
 nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 19px/1 var(--display); color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
 .brand img { width: 32px; height: 32px; display: block; }
