@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's my size? La taille à prendre, d'après vos vêtements</title>
+<meta name="description" content="What's my size? est une extension Chrome qui vous indique la taille à prendre sur une boutique de vêtements en ligne, en comparant le vêtement à ceux que vous avez déjà. Votre garde-robe reste dans votre propre Google Sheet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="What's my size?">
+<meta property="og:title" content="What's my size? La taille à prendre, d'après vos vêtements">
+<meta property="og:description" content="Une extension Chrome qui compare le guide des tailles d'une boutique aux vêtements que vous avez déjà et vous indique la taille à prendre.">
+<meta property="og:url" content="https://whatsmysize.alephb.uk/fr/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://whatsmysize.alephb.uk/img/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What's my size? à côté de la page d'un jean : 46/M recommandé, avec un mannequin et une barre par mesure.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What's my size? La taille à prendre, d'après vos vêtements">
+<meta name="twitter:description" content="Une extension Chrome qui compare le guide des tailles d'une boutique aux vêtements que vous avez déjà et vous indique la taille à prendre.">
+<meta name="twitter:image" content="https://whatsmysize.alephb.uk/img/og-fr.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://whatsmysize.alephb.uk/fr/">
+<link rel="alternate" hreflang="en" href="https://whatsmysize.alephb.uk/">
+<link rel="alternate" hreflang="fr" href="https://whatsmysize.alephb.uk/fr/">
+<link rel="alternate" hreflang="x-default" href="https://whatsmysize.alephb.uk/">
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css?v=1">
+<link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "What's my size?",
+  "description": "Une extension Chrome qui vous indique la taille à prendre sur une boutique de vêtements en ligne, en comparant le vêtement à ceux que vous avez déjà.",
+  "url": "https://whatsmysize.alephb.uk/fr/",
+  "image": "https://whatsmysize.alephb.uk/img/og-fr.jpg",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "Chrome",
+  "inLanguage": ["fr", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "AlephB", "url": "https://alephb.uk", "email": "contact@alephb.uk" }
+}
+</script>
+</head>
+<body>
+<div class="wrap hero-wrap">
+  <nav aria-label="Menu principal">
+    <a class="brand" href="/fr/"><img src="/logo.png" width="32" height="32" alt="">What's my size?</a>
+    <div class="links">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#faq">Questions</a>
+      <a href="/privacy#fr">Confidentialité</a>
+      <a class="lang-link" href="/?lang=en" lang="en" hreflang="en" data-lang="en" title="Read in English">EN</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>La taille à prendre, d'après <span class="accent">les vêtements que vous avez</span>.</h1>
+      <p class="lede">What's my size? est une extension Chrome. Sur la page d'un vêtement, elle compare le guide des tailles de la boutique aux vêtements que vous avez et qui vous vont, puis vous indique la taille à prendre.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Extension Chrome · en développement</p>
+    </div>
+    <figure>
+      <img class="shot" src="/img/fr/1-size-panel.webp" width="1280" height="800" fetchpriority="high" alt="La page d'un jean avec le panneau What's my size? ouvert à côté : 46/M est recommandé, le panneau indique que vous avez déjà ce jean en 46/M, et un mannequin et une barre par mesure le comparent au vôtre.">
+      <figcaption>Capture réalisée sur drapeur.com.</figcaption>
+    </figure>
+  </header>
+</div>
+
+<div class="wrap">
+  <section id="comment" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="kicker">Comment ça marche</p>
+      <h2 id="how-title">Ouvrez la page d'un vêtement et voyez votre taille.</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Ouvrez la page d'un vêtement</h3><p>Un petit bouton What's my size? apparaît sur la page. Cliquez dessus, ou sur l'icône de l'extension dans la barre d'outils. Si le bouton n'apparaît pas, faites un clic droit sur la page et choisissez « What's my size? sur cette page ».</p></li>
+      <li><h3>Lisez la taille et le pourquoi</h3><p>Le panneau donne la taille à prendre. Il compare le nouveau vêtement à l'un des vôtres, avec une barre par mesure (poitrine, taille, longueur…), et un mannequin indique où il sera plus serré ou plus ample.</p></li>
+      <li><h3>Dites comment vos vêtements vous vont</h3><p>Notez chaque vêtement : va bien, ample, près du corps, trop petit ou trop grand. Un vêtement trop petit fait monter la réponse d'une taille, un trop grand la fait descendre.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="wardrobe-title">
+    <div class="feature">
+      <div class="copy">
+        <p class="kicker">Votre garde-robe</p>
+        <h2 id="wardrobe-title">Vos vêtements, dans votre propre Google Sheet.</h2>
+        <p>L'extension crée un Google Sheet dans votre Drive et y garde votre garde-robe : la marque, la taille, la couleur, la coupe et le guide des tailles de chaque vêtement. Vous pouvez ouvrir le Sheet et le modifier vous-même.</p>
+        <ul>
+          <li><span>Sur la page d'un vêtement que vous avez, appuyez sur Ajouter à ma garde-robe. Le vêtement et son guide des tailles sont enregistrés ensemble.</span></li>
+          <li><span>Sur la page de commandes d'une boutique où vous êtes connecté, ajoutez les vêtements de la commande d'un coup. Vous pouvez aussi ajouter un vêtement à la main.</span></li>
+          <li><span>Les photos manquantes sont cherchées sur la boutique où vous avez acheté le vêtement.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/fr/2-wardrobe.webp" width="1280" height="800" loading="lazy" alt="La page garde-robe : une grille de vêtements avec leur photo, leur marque, leur couleur et leur taille, une liste À faire (noter vos vêtements, trouver les photos manquantes) et des filtres."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="gmail-title">
+    <div class="feature flip">
+      <div class="copy">
+        <p class="kicker">Anciennes commandes</p>
+        <h2 id="gmail-title">Importez vos commandes depuis Gmail, lues sur votre ordinateur.</h2>
+        <p>L'extension ouvre Gmail dans un onglet de votre navigateur et trouve vos e-mails de commande. Le modèle d'IA intégré à Chrome les lit sur votre ordinateur, une fois votre nom et votre adresse retirés. Vous vérifiez les vêtements trouvés et ajoutez ceux que vous voulez.</p>
+        <ul>
+          <li><span>L'extension ne demande aucune autorisation Gmail à Google.</span></li>
+          <li><span>Rien de vos e-mails ne parvient à AlephB.</span></li>
+          <li><span>Chrome télécharge le modèle une fois (quelques Go), sur un ordinateur assez récent. Les questions plus bas disent ce qu'il faut.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/fr/4-gmail-import.webp" width="1280" height="800" loading="lazy" alt="La liste à vérifier de l'import Gmail : deux confirmations de commande, de drapeur.com et forlife-paris.com, chaque vêtement avec sa photo, sa taille et un bouton pour l'ajouter à la garde-robe."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="brands-title">
+    <div class="feature">
+      <div class="copy">
+        <p class="kicker">Votre taille par marque</p>
+        <h2 id="brands-title">La taille que vous prenez dans chaque marque.</h2>
+        <p>La page Marques montre votre taille pour chaque type de vêtement, toutes marques confondues ou dans une marque. Votre dernier vêtement qui va bien l'emporte. Sans note, elle montre la taille que vous avez le plus achetée, avec la mention « Non confirmée ».</p>
+        <ul>
+          <li><span>Si votre taille a changé, choisissez la période qui compte : les 12 derniers mois, 2 ans, 5 ans ou depuis toujours.</span></li>
+          <li><span>Ouvrez une taille pour voir les vêtements qui la donnent.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/fr/3-brands.webp" width="1280" height="800" loading="lazy" alt="La page Marques : un mannequin avec la taille des hauts, des bas et des chaussures, la liste des marques, et un tableau des tailles prises ailleurs."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="colours-title">
+    <div class="feature flip">
+      <div class="copy">
+        <p class="kicker">Vos couleurs</p>
+        <h2 id="colours-title">Votre garde-robe sur une roue des couleurs.</h2>
+        <p>Chaque vêtement est un point sur la roue. Choisissez une couleur et une harmonie pour voir ce qui va avec parmi vos vêtements. Un court test de couleurs, qu'un selfie peut aider, propose les couleurs qui vous vont près du visage.</p>
+        <ul>
+          <li><span>Vos réponses restent dans Chrome et ne vont jamais dans votre Sheet.</span></li>
+          <li><span>Un selfie est lu sur votre ordinateur, puis oublié.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/fr/5-colours.webp" width="1280" height="800" loading="lazy" alt="La page Vos couleurs : les vêtements en points sur une roue des couleurs, une harmonie analogue choisie à partir de l'olive, et les couleurs proposées près du visage."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-title">
+    <div class="section-head">
+      <p class="kicker">Pour qui</p>
+      <h2 id="who-title">Pour qui achète ses vêtements en ligne et hésite toujours sur la taille.</h2>
+    </div>
+    <div class="grid3">
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 13h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <h3>Vous achetez dans beaucoup de marques</h3><p>Un M dans une marque peut être un L dans la suivante. La réponse part de vêtements dont vous savez qu'ils vous vont, sur toute boutique qui affiche un guide des tailles.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 4-4 2v10H8V10L4 8z"/></svg>
+        <h3>Vous préférez ne pas vous mesurer</h3><p>Vous n'avez jamais besoin d'un mètre ruban. Vos vêtements et leurs guides des tailles donnent la réponse.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Vous tenez à vos données</h3><p>Pas de compte à créer. Votre garde-robe est un fichier dans votre propre Drive, et AlephB n'a pas de serveur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="privacy">
+      <div>
+        <p class="kicker">Confidentialité</p>
+        <h2 id="privacy-title">Votre garde-robe reste à vous.</h2>
+        <p class="muted">AlephB n'a pas de serveur pour cette extension. Votre garde-robe, vos e-mails et les pages que vous visitez ne nous parviennent jamais. Nous ne recevons qu'un message que vous envoyez avec le formulaire « Votre avis ».</p>
+      </div>
+      <ul>
+        <li><span>L'accès à Google se limite aux fichiers que l'extension crée.</span></li>
+        <li><span>L'accès au site d'une boutique est demandé un site à la fois, quand vous cliquez.</span></li>
+        <li><span>Pas de publicité. Des statistiques d'usage anonymes, que vous pouvez désactiver dans les Options.</span></li>
+        <li><span>Lisez la <a href="/privacy#fr">politique de confidentialité</a>.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title">Questions fréquentes.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Puis-je l'installer ?</summary><p>Pas encore. What's my size? est en développement et n'est pas sur le Chrome Web Store. Cette page y renverra quand il y sera.</p></details>
+      <details><summary>Est-ce gratuit ?</summary><p>Oui. Pas de compte, rien à payer.</p></details>
+      <details><summary>Sur quelles boutiques ça marche ?</summary><p>Sur les boutiques qui affichent leur guide des tailles sous forme de tableau sur la page du vêtement ou dans un guide des tailles. Il n'y a pas de liste de boutiques partenaires. Quand une boutique vend une marque sans son guide, le panneau peut aller le chercher sur le site de la marque.</p></details>
+      <details><summary>Est-ce une IA qui choisit ma taille ?</summary><p>Non. La taille vient de la comparaison des guides des tailles et de vos notes. Le modèle d'IA intégré à Chrome, qui tourne sur votre ordinateur, lit les e-mails de commande et les pages de commandes que l'extension ne sait pas lire par leur structure.</p><p>Si vous ajoutez votre propre clé d'API Google Gemini dans les Options, l'extension peut aussi proposer des tenues à partir de vos vêtements. Rien d'autre ne demande de clé.</p></details>
+      <details><summary>De quoi ai-je besoin ?</summary><p>Chrome 120 ou plus récent sur ordinateur, et un compte Google pour votre Sheet.</p><p>L'import Gmail demande le modèle intégré à Chrome : Windows 10 ou 11, macOS 13 ou plus récent, Linux ou un Chromebook Plus ; 22 Go d'espace disque libre ; et soit une carte graphique de plus de 4 Go de mémoire, soit 16 Go de RAM et 4 cœurs de processeur. Sans lui, tout le reste fonctionne.</p></details>
+      <details><summary>Dans quelles langues ?</summary><p>En français et en anglais.</p></details>
+      <details><summary>Comment supprimer mes données ?</summary><p>Dans les Options, appuyez sur Se déconnecter, puis supprimez le Sheet « What's my size » dans votre Google Drive. Retirer l'extension efface ce qu'elle garde dans Chrome. AlephB ne détient rien sur vous.</p></details>
+    </div>
+  </section>
+
+  <section id="status" aria-labelledby="status-title">
+    <div class="join">
+      <p class="kicker">Où en est-on</p>
+      <h2 id="status-title">Pas encore sur le Chrome Web Store.</h2>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Extension Chrome · en développement</p>
+      <p class="muted">L'extension est en test avant sa publication. Pour une question ou une idée, écrivez à <a class="email" href="mailto:contact@alephb.uk">contact@alephb.uk</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>What's my size?, par <a class="alephb" href="https://alephb.uk">AlephB</a></span>
+    <div class="links"><a href="/privacy#fr">Politique de confidentialité</a><a href="/?lang=en" lang="en" hreflang="en" data-lang="en">English</a><span>Contact : <a href="mailto:contact@alephb.uk">contact@alephb.uk</a></span></div>
+  </footer>
+</div>
+<script>
+// A picked language is remembered for /.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("[data-lang]");
+  if (a) try { localStorage.setItem("lang", a.getAttribute("data-lang")); } catch (_) {}
+});
+</script>
+</body>
+</html>

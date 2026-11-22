@@ -3,32 +3,236 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's my size?</title>
-<meta name="description" content="A Chrome extension that recommends your clothing size by comparing the garment with clothes you already own.">
-<link rel="icon" href="logo.png">
+<script>
+// / only (never /fr/): a browser in French lands on /fr/ unless the visitor picked a language (the language link, or ?lang=en); a choice is remembered.
+(function () {
+  var chosen = null;
+  try {
+    chosen = new URLSearchParams(location.search).get("lang");
+    if (chosen) localStorage.setItem("lang", chosen); else chosen = localStorage.getItem("lang");
+  } catch (e) {}
+  var first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().split("-")[0];
+  if ((chosen || first) === "fr") location.replace("/fr/" + location.hash);
+})();
+</script>
+<title>What's my size? The size to buy, from clothes you own</title>
+<meta name="description" content="What's my size? is a Chrome extension that tells you which size to buy in an online clothing shop by comparing the garment with clothes you already own. Your wardrobe stays in your own Google Sheet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="What's my size?">
+<meta property="og:title" content="What's my size? The size to buy, from clothes you own">
+<meta property="og:description" content="A Chrome extension that compares a shop's size chart with clothes you already own and tells you which size to take.">
+<meta property="og:url" content="https://whatsmysize.alephb.uk/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:image" content="https://whatsmysize.alephb.uk/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What's my size? beside a jeans product page: 46/M recommended, with a mannequin and one bar per measurement.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What's my size? The size to buy, from clothes you own">
+<meta name="twitter:description" content="A Chrome extension that compares a shop's size chart with clothes you already own and tells you which size to take.">
+<meta name="twitter:image" content="https://whatsmysize.alephb.uk/img/og-en.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://whatsmysize.alephb.uk/">
+<link rel="alternate" hreflang="en" href="https://whatsmysize.alephb.uk/">
+<link rel="alternate" hreflang="fr" href="https://whatsmysize.alephb.uk/fr/">
+<link rel="alternate" hreflang="x-default" href="https://whatsmysize.alephb.uk/">
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<style>
-:root{--bg:#fbfbf9;--ink:#15191b;--muted:#5d6a6e;--line:#e2e6e6;--accent:#2a5bd7;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101415;--ink:#eef2f3;--muted:#98a8ac;--line:#243033;--accent:#7ea2ff;color-scheme:dark}}
-*{box-sizing:border-box}
-h1,h2,h3{font-family:Nunito,ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:64px 20px 48px}
-img{width:96px;height:96px;border-radius:22px;display:block;margin-bottom:20px}
-h1{font-size:30px;letter-spacing:-.01em;margin:0 0 8px}
-p{margin:0 0 14px;max-width:34em}
-.soon{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:14px;border:1px solid var(--line);color:var(--muted);font-size:15px}
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-</style>
+<link rel="stylesheet" href="/site.css?v=1">
+<link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "What's my size?",
+  "description": "A Chrome extension that tells you which size to buy in an online clothing shop by comparing the garment with clothes you already own.",
+  "url": "https://whatsmysize.alephb.uk/",
+  "image": "https://whatsmysize.alephb.uk/img/og-en.jpg",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "Chrome",
+  "inLanguage": ["en", "fr"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "AlephB", "url": "https://alephb.uk", "email": "contact@alephb.uk" }
+}
+</script>
 </head>
 <body>
-<main>
-  <img src="logo.png" alt="">
-  <h1>What's my size?</h1>
-  <p>A Chrome extension that recommends your clothing size on a product page, by comparing the garment with clothes you already own.</p>
-  <span class="soon">Coming soon to the Chrome Web Store</span>
-  <footer>By <a href="https://alephb.uk">AlephB</a> · <a href="mailto:contact@alephb.uk">contact@alephb.uk</a></footer>
-</main>
+<div class="wrap hero-wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="/"><img src="/logo.png" width="32" height="32" alt="">What's my size?</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="/privacy">Privacy</a>
+      <a class="lang-link" href="/fr/" lang="fr" hreflang="fr" data-lang="fr" title="Lire en français">FR</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>The size to buy, from <span class="accent">clothes you already own</span>.</h1>
+      <p class="lede">What's my size? is a Chrome extension. On a clothing product page, it compares the shop's size chart with garments you own and know fit you, then tells you which size to take.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Chrome extension · in development</p>
+    </div>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/img/en/1-size-panel-dark.webp">
+        <img class="shot" src="/img/en/1-size-panel.webp" width="1280" height="800" fetchpriority="high" alt="A jeans product page with the What's my size? panel open beside it: 46/M is recommended, the panel says you already own this jeans in 46/M, and a mannequin and one bar per measurement compare it with yours.">
+      </picture>
+      <figcaption>Screenshot taken on drapeur.com.</figcaption>
+    </figure>
+  </header>
+</div>
+
+<div class="wrap">
+  <section id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Open a product page and see your size.</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Open a clothing product page</h3><p>A small What's my size? button appears on the page. Click it, or the extension's icon in the toolbar. If the button doesn't show, right-click the page and choose "What's my size? on this page".</p></li>
+      <li><h3>Read the size and why</h3><p>The panel names the size to take. It puts the new garment next to one you own, with a bar per measurement (chest, waist, length…), and a mannequin marks where it will be tighter or looser.</p></li>
+      <li><h3>Say how your clothes fit</h3><p>Label each garment: fits, loose fit, tight fit, too tight or too loose. One you found too tight pushes the answer a size up, one too loose a size down.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="wardrobe-title">
+    <div class="feature">
+      <div class="copy">
+        <p class="kicker">Your wardrobe</p>
+        <h2 id="wardrobe-title">Your clothes, in a Google Sheet of your own.</h2>
+        <p>The extension creates a Google Sheet in your Drive and keeps your wardrobe there: each garment's brand, size, colour, fit and size chart. You can open the Sheet and edit it yourself.</p>
+        <ul>
+          <li><span>On the page of something you own, press Add to wardrobe. The garment and its size chart are saved together.</span></li>
+          <li><span>On a shop's order page, while you're signed in, add that order's garments in one go. You can also add a garment by hand.</span></li>
+          <li><span>Missing photos are looked up on the shop where you bought the garment.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/en/2-wardrobe.webp" width="1280" height="800" loading="lazy" alt="The wardrobe page: a grid of garments with their photos, brand, colour and size, a To do list (label your fits, find missing photos) and filters."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="gmail-title">
+    <div class="feature flip">
+      <div class="copy">
+        <p class="kicker">Past orders</p>
+        <h2 id="gmail-title">Import past orders from Gmail, read on your computer.</h2>
+        <p>The extension opens Gmail in a tab of your browser and finds your order emails. Chrome's built-in AI model reads them on your computer once your name and address are removed. You review the garments it found and add the ones you want.</p>
+        <ul>
+          <li><span>The extension asks Google for no Gmail permission.</span></li>
+          <li><span>Nothing from your emails reaches AlephB.</span></li>
+          <li><span>Chrome downloads the model once (a few GB), on a recent enough computer. The FAQ lists what it needs.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/en/4-gmail-import.webp" width="1280" height="800" loading="lazy" alt="The Gmail import's review list: two order confirmations, from drapeur.com and forlife-paris.com, each garment with its photo, size and an Add to my wardrobe button."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="brands-title">
+    <div class="feature">
+      <div class="copy">
+        <p class="kicker">Your size by brand</p>
+        <h2 id="brands-title">The size you take at each brand.</h2>
+        <p>The Brands page shows your size for each kind of garment, across all brands or at one of them. Your latest good fit wins. With no fit label yet, it shows the size you bought most, marked "Not confirmed".</p>
+        <ul>
+          <li><span>If your size has changed, pick the period that counts: the last 12 months, 2 years, 5 years or all time.</span></li>
+          <li><span>Open a size to see the garments behind it.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/en/3-brands.webp" width="1280" height="800" loading="lazy" alt="The Brands page: a mannequin labelled with the size for tops, bottoms and footwear, a list of brands, and a table of the sizes taken elsewhere."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="colours-title">
+    <div class="feature flip">
+      <div class="copy">
+        <p class="kicker">Your colours</p>
+        <h2 id="colours-title">Your wardrobe on a colour wheel.</h2>
+        <p>Each garment is a dot on the wheel. Pick a colour and a harmony to see what goes with it among your clothes. A short colour check, which a selfie can help with, suggests the colours that suit you near your face.</p>
+        <ul>
+          <li><span>Your answers stay in Chrome and never go to your Sheet.</span></li>
+          <li><span>A selfie is read on your computer, then dropped.</span></li>
+        </ul>
+      </div>
+      <figure><img class="shot" src="/img/en/5-colours.webp" width="1280" height="800" loading="lazy" alt="The Your colours page: the garments as dots on a colour wheel, an analogous harmony picked from olive, and the colours suggested near the face."></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-title">
+    <div class="section-head">
+      <p class="kicker">Who it's for</p>
+      <h2 id="who-title">For anyone who buys clothes online and keeps guessing the size.</h2>
+    </div>
+    <div class="grid3">
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 13h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <h3>You shop at many brands</h3><p>An M at one brand can be an L at the next. The answer starts from garments you know fit you, on any shop that shows a size chart.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 4-4 2v10H8V10L4 8z"/></svg>
+        <h3>You'd rather not measure yourself</h3><p>You never need a tape measure. Your own clothes and their size charts give the answer.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h3>You want to keep your data</h3><p>There's no account to create. Your wardrobe is a file in your own Drive, and AlephB has no server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="privacy">
+      <div>
+        <p class="kicker">Privacy</p>
+        <h2 id="privacy-title">Your wardrobe stays yours.</h2>
+        <p class="muted">AlephB has no server for this extension. Your wardrobe, your emails and the pages you visit never reach us. The only thing we receive is a message you send with the Feedback form.</p>
+      </div>
+      <ul>
+        <li><span>Google access is limited to the files the extension creates.</span></li>
+        <li><span>Access to a shop's site is asked one site at a time, when you click.</span></li>
+        <li><span>No ads. Anonymous usage counts, which you can turn off in Options.</span></li>
+        <li><span>Read the <a href="/privacy">privacy policy</a>.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title">Frequently asked questions.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Can I install it?</summary><p>Not yet. What's my size? is in development and isn't on the Chrome Web Store. This page will link to it once it is.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. There's no account and nothing to pay.</p></details>
+      <details><summary>Which shops does it work on?</summary><p>Shops that show their size chart as a table on the product page or in a size guide. There's no list of partner shops. When a shop sells a brand without its chart, the panel can look for the chart on the brand's own site.</p></details>
+      <details><summary>Does AI choose my size?</summary><p>No. The size comes from comparing size charts and from your fit labels. Chrome's built-in AI model, which runs on your computer, reads order emails and order pages it can't read by their structure.</p><p>If you add your own Google Gemini API key in Options, the extension can also suggest outfits from your clothes. Nothing else needs a key.</p></details>
+      <details><summary>What do I need?</summary><p>Chrome 120 or later on a computer, and a Google account for your Sheet.</p><p>The Gmail import needs Chrome's built-in model: Windows 10 or 11, macOS 13 or later, Linux or a Chromebook Plus; 22 GB of free disk space; and either a graphics card with more than 4 GB of memory, or 16 GB of RAM and 4 CPU cores. Without it, everything else works.</p></details>
+      <details><summary>Which languages?</summary><p>English and French.</p></details>
+      <details><summary>How do I delete my data?</summary><p>In Options, press Disconnect, then delete the "What's my size" Sheet in your Google Drive. Removing the extension deletes what it keeps in Chrome. AlephB holds nothing about you.</p></details>
+    </div>
+  </section>
+
+  <section id="status" aria-labelledby="status-title">
+    <div class="join">
+      <p class="kicker">Status</p>
+      <h2 id="status-title">Not on the Chrome Web Store yet.</h2>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Chrome extension · in development</p>
+      <p class="muted">The extension is being tested before it is published. For questions or ideas, write to <a class="email" href="mailto:contact@alephb.uk">contact@alephb.uk</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>What's my size?, by <a class="alephb" href="https://alephb.uk">AlephB</a></span>
+    <div class="links"><a href="/privacy">Privacy policy</a><a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><span>Contact: <a href="mailto:contact@alephb.uk">contact@alephb.uk</a></span></div>
+  </footer>
+</div>
+<script>
+// A picked language is remembered for /.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("[data-lang]");
+  if (a) try { localStorage.setItem("lang", a.getAttribute("data-lang")); } catch (_) {}
+});
+</script>
 </body>
 </html>
