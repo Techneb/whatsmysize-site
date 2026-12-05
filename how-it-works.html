@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · What's my size?</title>
+<meta name="description" content="How What's my size? picks the size to buy, how you fill your wardrobe, and where your data lives.">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#fbfbf9;--ink:#15191b;--muted:#5d6a6e;--line:#e2e6e6;--accent:#2a5bd7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101415;--ink:#eef2f3;--muted:#98a8ac;--line:#243033;--accent:#7ea2ff;color-scheme:dark}}
+*{box-sizing:border-box}
+h1,h2,h3{font-family:Nunito,ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 20px 48px}
+.back-alephb{display:inline-flex;align-items:center;min-height:44px;margin-bottom:32px;font:700 15px/1 Nunito,ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--muted)}.back-alephb:hover{color:var(--ink);text-decoration:none}
+code{font-size:15px}
+h1{font-size:30px;letter-spacing:-.01em;margin:0 0 8px}
+h2{font-size:20px;margin:32px 0 8px}
+h3{font-size:17px;margin:20px 0 4px}
+p,li{max-width:34em}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+.lang{color:var(--muted);font-size:15px}
+.toc{border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;margin:20px 0}
+.marks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.marks li{border:1px solid var(--line);border-radius:14px;padding:2px 12px;font-size:15px;margin:0}
+svg{display:block;max-width:100%;height:auto;margin:8px 0 14px}
+hr{border:0;border-top:1px solid var(--line);margin:56px 0}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<a class="back-alephb" href="https://alephb.uk/">← AlephB</a>
+  <h1>How What's my size? works</h1>
+  <p class="lang"><a href="#fr" hreflang="fr">Lire en français</a></p>
+  <p>What's my size? tells you which size to buy when you look at a garment in an online shop. It compares the shop's size chart with clothes you already own, so the answer starts from clothes you know fit you.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#what">What it does</a></li>
+      <li><a href="#decide">How it decides</a></li>
+      <li><a href="#fill">Filling your wardrobe</a></li>
+      <li><a href="#keep">Keeping it right</a></li>
+      <li><a href="#more">Colours, trips and outfits</a></li>
+      <li><a href="#data">Where your data lives</a></li>
+      <li><a href="#permissions">Permissions, and why</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="what">What it does</h2>
+  <p>Open a clothing product page and a small What's my size? button appears on it. Click the button, or the extension's icon in the toolbar, to open the size panel beside the page. If you prefer it over the page, change that in Options.</p>
+  <p>The panel names the size to take and shows why. It reads size charts that shops show as a table or in a size guide. With your own Gemini key, it can also read a chart published only as a picture.</p>
+  <p>From the panel you can add the garment to your wardrobe, put it on your wishlist, or save its size chart. On pages that sell no garment and list no orders, the extension does nothing.</p>
+
+  <h2 id="decide">How it decides</h2>
+  <p>Three things go into the answer:</p>
+  <ul>
+    <li>The shop's size chart: each size's measurements (chest, waist, length…), read from the page.</li>
+    <li>Your garments of the same kind, with their own size charts.</li>
+    <li>Your fit labels: how each of those garments fits you.</li>
+  </ul>
+  <p>For each size on offer, it measures the gap between the new garment and the ones you own. Garments you labelled a good fit count most, and one from the same brand counts a little more. A garment you found too tight pushes the answer a size up; one too loose pushes it a size down.</p>
+  <svg viewBox="0 0 360 132" width="360" role="img" aria-label="Example: chest +1 cm, same; shoulder −3 cm, closer; sleeve +2 cm, longer; body length −4 cm, much shorter.">
+    <g font-size="12" fill="currentColor">
+      <text x="0" y="14" font-weight="600">chest</text><text x="360" y="14" text-anchor="end">+1 cm same</text>
+      <rect x="0" y="20" width="360" height="6" rx="2" fill="var(--line)"/><rect x="180" y="20" width="9" height="6" fill="#1baf7a"/>
+      <text x="0" y="46" font-weight="600">shoulder</text><text x="360" y="46" text-anchor="end">−3 cm closer</text>
+      <rect x="0" y="52" width="360" height="6" rx="2" fill="var(--line)"/><rect x="153" y="52" width="27" height="6" fill="#0e7a4f"/>
+      <text x="0" y="78" font-weight="600">sleeve</text><text x="360" y="78" text-anchor="end">+2 cm longer</text>
+      <rect x="0" y="84" width="360" height="6" rx="2" fill="var(--line)"/><rect x="180" y="84" width="18" height="6" fill="#139a8f"/>
+      <text x="0" y="110" font-weight="600">body length</text><text x="360" y="110" text-anchor="end">−4 cm much shorter</text>
+      <rect x="0" y="116" width="360" height="6" rx="2" fill="var(--line)"/><rect x="144" y="116" width="36" height="6" fill="#eb6834"/>
+      <line x1="180" x2="180" y1="18" y2="126" stroke="var(--muted)"/>
+    </g>
+  </svg>
+  <p>The panel compares one size with one of your garments, with a bar per measurement. A mannequin marks where the new garment will sit closer or looser. You can switch to the next size up or down, or compare with another of your garments. Some charts give body measurements and others the garment's own; when the two don't match, the panel says the answer is approximate.</p>
+  <p>The mannequin is a men's, women's or neutral figure, guessed from your garments. You can choose it in Options.</p>
+  <h3>Your size at each brand</h3>
+  <p>The Brands page shows the size you take for each kind of garment, across all brands or at one of them. Your latest good fit wins. With no label yet, it shows the size you bought most and marks it "Not confirmed". If your size has changed, pick the period that counts: the last 12 months, 2 years, 5 years or all time.</p>
+
+  <h2 id="fill">Filling your wardrobe</h2>
+  <p>The more garments you add, with how they fit, the better the answer.</p>
+  <h3>Import your order emails from Gmail</h3>
+  <p>On the wardrobe page, press Import from Gmail. The first time, the page explains what it will read and asks you to agree. What's my size? then opens Gmail in a tab and looks for order and return emails, from the last two years the first time and only newer ones after that. Chrome's built-in AI model reads them on your computer, after your name and address are removed. You check the garments it found and add the ones you want. A return email marks the garment as returned, and you can undo that.</p>
+  <p>The model is a one-time download of several GB. It needs macOS 13 or later, Windows 10 or 11, or Linux, with 22 GB of free disk space and either 16 GB of memory with 4 processor cores or a graphics card with more than 4 GB. Without it there is no import, and everything else still works.</p>
+  <h3>Add to wardrobe</h3>
+  <p>Open the product page of something you own, open the panel and press Add to wardrobe (the hanger icon). Choose your size, colour, how it fits and when you bought it. The garment and the page's size chart are saved together.</p>
+  <h3>Order pages</h3>
+  <p>On a shop's order history page, while you are signed in, press Add this order to my wardrobe. Check the garments it found, then add them. The Stores page can also find each shop's order page and read it for you.</p>
+  <h3>By hand</h3>
+  <p>On the wardrobe page, press + Add a garment and type it in.</p>
+
+  <h2 id="keep">Keeping it right</h2>
+  <p>Label your fits shows one garment at a time and asks how it fits. There are five answers:</p>
+  <ul class="marks"><li>Fits</li><li>Loose fit</li><li>Tight fit</li><li>Too tight</li><li>Too loose</li></ul>
+  <p>The first three are good fits. The last two mean the size was wrong. You can also mark a garment returned, a gift or worn out. A returned garment or a gift no longer counts, while a worn-out one still counts for your size. To change a garment's size, colour, fit or status later, open it on the wardrobe page.</p>
+  <p>Check my wardrobe compares each garment with its product page, and each brand with its own site, and lists what differs. Find missing photos looks for each garment's photo in the shop you bought it from, then in the brand's own shop, in the colour you own. Nothing changes until you accept it.</p>
+  <p>A garment sold in several colours gets no photo until its colour is known. If the order email and the garment's name don't say, it waits under Colour needed in the wardrobe's To do list, where you pick or type the colour.</p>
+
+  <h2 id="more">Colours, trips and outfits</h2>
+  <h3>Your colours</h3>
+  <p>The Colours tab asks a few questions about your skin depth, undertone and contrast. It takes about a minute, and "Not sure" is always an answer. Your answers place your garments on a colour wheel and sort your tops by how well they suit you near the face. "Use a selfie" can suggest the answers from a photo, which is read on your computer and never saved or sent. Your answers stay in Chrome and never go to your Sheet.</p>
+  <h3>Suitcase</h3>
+  <p>The Suitcase tab packs for a trip from the clothes you own. Say where, when and what for, and it makes a packing list for the weather there, with an outfit for each day and what to buy if something is missing. Tick garments as you pack them, and swap, remove or add any; your changes stay when the list is worked out again. The weather comes from Open-Meteo, which gets the place and the dates and nothing else.</p>
+  <h3>Outfits and shopping ideas</h3>
+  <p>With your own Gemini key from Google, the Outfits tab builds outfits around a garment you own, and the Shopping tab suggests pieces from the shops you buy from. On a trip, Improve with Gemini reworks the day-by-day outfits. A picture of an outfit is drawn only when you click See it worn, and pictures need billing on the key. Without a key, these features say what they need, and the rest of the extension works as usual.</p>
+
+  <h2 id="data">Where your data lives</h2>
+  <p>Your wardrobe is a Google Sheet in your own Google Drive. The extension creates it when you sign in, and it can open only the files it creates. You can open the Sheet and edit it yourself.</p>
+  <p>Chrome keeps a copy while it is open and erases it when Chrome quits. AlephB has no server, so your wardrobe, your emails and the pages you visit never reach us.</p>
+  <p>The extension sends anonymous counts of a few actions, such as opening the panel or adding a garment. They carry no identifier and never the pages you visit. You can turn them off in Options.</p>
+  <p>Disconnect, in Options, empties Chrome's copy and removes the extension's access to your Google account. Your Sheet stays in your Drive, and signing in again finds it. The <a href="/privacy">privacy policy</a> has the details.</p>
+
+  <h2 id="permissions">Permissions, and why</h2>
+  <ul>
+    <li>Read and change your data on all websites. Clothing shops have no common address, so the extension checks each page for a product page or an order page and stops if it is neither. Nothing it sees is sent anywhere.</li>
+    <li>Google sign-in, with access only to the files it creates in your Drive, to create, read and write your Sheet.</li>
+    <li>Access to a shop's site, asked one site at a time when you click, to read your orders there, find a garment's photo or check it.</li>
+    <li>Access to Sizebay's frames, asked once from the size panel, for shops that show their size chart through Sizebay.</li>
+    <li>The Gmail import asks for no Gmail permission. It reads the Gmail tab it opens, as you would.</li>
+  </ul>
+
+  <h2 id="trouble">Troubleshooting</h2>
+  <h3>There's no button on a product page.</h3>
+  <p>Right-click the page and choose What's my size? on this page. If you hid the button on that site, remove the site from Hidden shops in Options.</p>
+  <h3>The panel has no size to suggest.</h3>
+  <p>The shop may show its size chart only as a picture, or not at all. Or you don't own a garment of that kind yet: add one with Add to wardrobe, an order page or by hand.</p>
+  <h3>Chrome's built-in model can't run.</h3>
+  <p>The computer doesn't meet the requirements above, or is short of disk space. The Gmail import is off there; product pages, order pages and adding by hand still work.</p>
+  <h3>Gmail asks me to sign in, or shows the wrong account.</h3>
+  <p>Sign in in the Gmail tab the import opened, and the import carries on by itself. For another account, press Not this account?</p>
+  <h3>The extension says I'm signed out.</h3>
+  <p>Open Get set up from Options and sign in with Google again.</p>
+  <h3>My Sheet is missing.</h3>
+  <p>If it was deleted, the extension makes a new one and tells you. The old one stays in Drive's bin for a while; restore it there to copy its rows back.</p>
+  <p>Still stuck? See <a href="/support">Support</a>.</p>
+
+  <hr>
+
+  <div id="fr" lang="fr">
+  <h1>Comment fonctionne What's my size?</h1>
+  <p>What's my size? vous indique la taille à prendre quand vous regardez un vêtement sur une boutique en ligne. Il compare le guide des tailles de la boutique aux vêtements que vous avez déjà, et part donc de vêtements dont vous savez qu'ils vous vont.</p>
+
+  <nav class="toc" aria-label="Sur cette page">
+    <ol>
+      <li><a href="#fr-what">Ce qu'il fait</a></li>
+      <li><a href="#fr-decide">Comment il choisit</a></li>
+      <li><a href="#fr-fill">Remplir votre garde-robe</a></li>
+      <li><a href="#fr-keep">Garder des réponses justes</a></li>
+      <li><a href="#fr-more">Couleurs, voyages et tenues</a></li>
+      <li><a href="#fr-data">Où sont vos données</a></li>
+      <li><a href="#fr-permissions">Autorisations, et pourquoi</a></li>
+      <li><a href="#fr-trouble">En cas de problème</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="fr-what">Ce qu'il fait</h2>
+  <p>Ouvrez la page d'un vêtement : un petit bouton What's my size? y apparaît. Cliquez dessus, ou sur l'icône de l'extension dans la barre d'outils, pour ouvrir le panneau des tailles à côté de la page. Si vous le préférez par-dessus la page, changez-le dans les Options.</p>
+  <p>Le panneau donne la taille à prendre et montre pourquoi. Il lit les guides des tailles que les boutiques affichent en tableau ou dans un guide des tailles. Avec votre propre clé Gemini, il lit aussi un guide publié seulement en image.</p>
+  <p>Depuis le panneau, vous pouvez ajouter le vêtement à votre garde-robe, le mettre dans votre liste d'envies ou enregistrer son guide des tailles. Sur les pages qui ne vendent pas de vêtement et ne listent pas de commandes, l'extension ne fait rien.</p>
+
+  <h2 id="fr-decide">Comment il choisit</h2>
+  <p>La réponse repose sur trois choses :</p>
+  <ul>
+    <li>Le guide des tailles de la boutique : les mesures de chaque taille (poitrine, taille, longueur…), lues sur la page.</li>
+    <li>Vos vêtements du même type, avec leur propre guide des tailles.</li>
+    <li>Vos notes de coupe : comment chacun de ces vêtements vous va.</li>
+  </ul>
+  <p>Pour chaque taille proposée, il mesure l'écart entre le nouveau vêtement et ceux que vous avez. Les vêtements notés comme allant bien comptent le plus, et un vêtement de la même marque compte un peu plus. Un vêtement trop petit fait monter la réponse d'une taille ; un trop grand la fait descendre.</p>
+  <svg viewBox="0 0 360 132" width="360" role="img" aria-label="Exemple : poitrine +1 cm, pareil ; épaules −3 cm, plus près ; manche +2 cm, plus longue ; longueur −4 cm, bien plus courte.">
+    <g font-size="12" fill="currentColor">
+      <text x="0" y="14" font-weight="600">poitrine</text><text x="360" y="14" text-anchor="end">+1 cm pareil</text>
+      <rect x="0" y="20" width="360" height="6" rx="2" fill="var(--line)"/><rect x="180" y="20" width="9" height="6" fill="#1baf7a"/>
+      <text x="0" y="46" font-weight="600">épaules</text><text x="360" y="46" text-anchor="end">−3 cm plus près</text>
+      <rect x="0" y="52" width="360" height="6" rx="2" fill="var(--line)"/><rect x="153" y="52" width="27" height="6" fill="#0e7a4f"/>
+      <text x="0" y="78" font-weight="600">manche</text><text x="360" y="78" text-anchor="end">+2 cm plus longue</text>
+      <rect x="0" y="84" width="360" height="6" rx="2" fill="var(--line)"/><rect x="180" y="84" width="18" height="6" fill="#139a8f"/>
+      <text x="0" y="110" font-weight="600">longueur</text><text x="360" y="110" text-anchor="end">−4 cm bien plus courte</text>
+      <rect x="0" y="116" width="360" height="6" rx="2" fill="var(--line)"/><rect x="144" y="116" width="36" height="6" fill="#eb6834"/>
+      <line x1="180" x2="180" y1="18" y2="126" stroke="var(--muted)"/>
+    </g>
+  </svg>
+  <p>Le panneau compare une taille à l'un de vos vêtements, avec une barre par mesure. Un mannequin indique où le nouveau vêtement sera plus près du corps ou plus ample. Vous pouvez passer à la taille au-dessus ou en dessous, ou comparer avec un autre de vos vêtements. Certains guides donnent les mesures du corps, d'autres celles du vêtement ; quand les deux ne correspondent pas, le panneau indique que la réponse est approximative.</p>
+  <p>Le mannequin est une silhouette homme, femme ou neutre, devinée d'après vos vêtements. Vous pouvez la choisir dans les Options.</p>
+  <h3>Votre taille dans chaque marque</h3>
+  <p>La page Marques montre la taille que vous prenez pour chaque type de vêtement, toutes marques confondues ou dans une marque. Votre dernier vêtement qui va bien l'emporte. Sans note, elle montre la taille que vous avez le plus achetée, avec la mention « non confirmée ». Si votre taille a changé, choisissez la période qui compte : les 12 derniers mois, 2 ans, 5 ans ou depuis toujours.</p>
+
+  <h2 id="fr-fill">Remplir votre garde-robe</h2>
+  <p>Plus vous ajoutez de vêtements, avec leur coupe, meilleure est la réponse.</p>
+  <h3>Importer vos e-mails de commande depuis Gmail</h3>
+  <p>Sur la page garde-robe, appuyez sur Importer depuis Gmail. La première fois, la page explique ce qu'elle va lire et vous demande votre accord. What's my size? ouvre ensuite Gmail dans un onglet et cherche les e-mails de commande et de retour, sur les deux dernières années la première fois, puis seulement les nouveaux. Le modèle d'IA intégré à Chrome les lit sur votre ordinateur, une fois votre nom et votre adresse retirés. Vous vérifiez les vêtements trouvés et ajoutez ceux que vous voulez. Un e-mail de retour marque le vêtement comme retourné, et vous pouvez annuler.</p>
+  <p>Le modèle se télécharge une seule fois (quelques Go). Il faut macOS 13 ou plus récent, Windows 10 ou 11, ou Linux, avec 22 Go d'espace disque libre et soit 16 Go de mémoire avec 4 cœurs de processeur, soit une carte graphique de plus de 4 Go. Sans lui, pas d'import, et tout le reste fonctionne.</p>
+  <h3>Ajouter à ma garde-robe</h3>
+  <p>Ouvrez la page d'un vêtement que vous avez, ouvrez le panneau et appuyez sur Ajouter à ma garde-robe (l'icône de cintre). Choisissez votre taille, la couleur, la coupe et la date d'achat. Le vêtement et le guide des tailles de la page sont enregistrés ensemble.</p>
+  <h3>Pages de commandes</h3>
+  <p>Sur la page de vos commandes d'une boutique, une fois connecté, appuyez sur Ajouter cette commande à ma garde-robe. Vérifiez les vêtements trouvés, puis ajoutez-les. La page Boutiques peut aussi trouver la page de commandes de chaque boutique et la lire pour vous.</p>
+  <h3>À la main</h3>
+  <p>Sur la page garde-robe, appuyez sur + Ajouter un vêtement et saisissez-le.</p>
+
+  <h2 id="fr-keep">Garder des réponses justes</h2>
+  <p>Notez vos vêtements montre un vêtement à la fois et demande comment il vous va. Il y a cinq réponses :</p>
+  <ul class="marks"><li>Va bien</li><li>Ample</li><li>Près du corps</li><li>Trop petit</li><li>Trop grand</li></ul>
+  <p>Les trois premières veulent dire que la taille va, les deux dernières qu'elle n'allait pas. Vous pouvez aussi marquer un vêtement comme retourné, offert ou usé. Un vêtement retourné ou offert ne compte plus ; un vêtement usé compte encore pour votre taille. Pour changer plus tard la taille, la couleur, la coupe ou le statut d'un vêtement, ouvrez-le sur la page garde-robe.</p>
+  <p>Vérifier ma garde-robe compare chaque vêtement à sa page produit, et chaque marque à son propre site, puis liste ce qui diffère. Trouver les photos manquantes cherche la photo de chaque vêtement dans la boutique où vous l'avez acheté, puis dans celle de la marque, dans votre couleur. Rien ne change avant que vous l'acceptiez.</p>
+  <p>Un vêtement vendu en plusieurs coloris n'a pas de photo tant que sa couleur n'est pas connue. Si l'e-mail de commande et le nom du vêtement ne la donnent pas, il attend dans « Couleur à indiquer », dans la liste À faire de la garde-robe, où vous la choisissez ou la tapez.</p>
+
+  <h2 id="fr-more">Couleurs, voyages et tenues</h2>
+  <h3>Vos couleurs</h3>
+  <p>L'onglet Couleurs pose quelques questions sur votre carnation, votre sous-ton et votre contraste. Cela prend une minute environ, et « Je ne sais pas » est toujours une réponse. Vos réponses placent vos vêtements sur un cercle chromatique et trient vos hauts selon ce qui vous va près du visage. « Utiliser un selfie » peut proposer les réponses à partir d'une photo, lue sur votre ordinateur et jamais enregistrée ni envoyée. Vos réponses restent dans Chrome et ne vont jamais dans votre Sheet.</p>
+  <h3>Valise</h3>
+  <p>L'onglet Valise prépare un voyage avec les vêtements que vous avez. Dites où, quand et pour quoi, et il établit une liste pour la météo sur place, avec une tenue pour chaque jour et ce qu'il faudrait acheter s'il manque quelque chose. Cochez les vêtements en les rangeant, et échangez, retirez ou ajoutez-en ; vos changements restent quand la liste est refaite. La météo vient d'Open-Meteo, qui reçoit le lieu et les dates, et rien d'autre.</p>
+  <h3>Idées de tenues et d'achats</h3>
+  <p>Avec votre propre clé Gemini de Google, l'onglet Tenues compose des tenues autour d'un vêtement que vous avez, et l'onglet Shopping propose des pièces dans les boutiques où vous achetez. Pour un voyage, Améliorer avec Gemini retravaille les tenues jour par jour. L'image d'une tenue n'est dessinée que si vous cliquez sur La voir portée, et les images demandent une clé avec facturation. Sans clé, ces fonctions disent ce qu'il leur faut, et le reste de l'extension marche comme d'habitude.</p>
+
+  <h2 id="fr-data">Où sont vos données</h2>
+  <p>Votre garde-robe est un Google Sheet dans votre propre Google Drive. L'extension le crée quand vous vous connectez, et elle ne peut ouvrir que les fichiers qu'elle a créés. Vous pouvez ouvrir le Sheet et le modifier vous-même.</p>
+  <p>Chrome en garde une copie tant qu'il est ouvert et l'efface quand vous le quittez. AlephB n'a pas de serveur : votre garde-robe, vos e-mails et les pages que vous visitez ne nous parviennent jamais.</p>
+  <p>L'extension envoie des comptages anonymes de quelques actions, comme ouvrir le panneau ou ajouter un vêtement. Ils ne portent aucun identifiant et jamais les pages que vous visitez. Vous pouvez les désactiver dans les Options.</p>
+  <p>Se déconnecter, dans les Options, vide la copie de Chrome et retire l'accès de l'extension à votre compte Google. Votre Sheet reste dans votre Drive, et vous le retrouvez en vous reconnectant. Le détail est dans la <a href="/privacy#fr">politique de confidentialité</a>.</p>
+
+  <h2 id="fr-permissions">Autorisations, et pourquoi</h2>
+  <ul>
+    <li>Lire et modifier vos données sur tous les sites. Les boutiques de vêtements n'ont pas d'adresse commune, donc l'extension regarde si chaque page est une page produit ou une page de commandes, et s'arrête si ce n'est ni l'un ni l'autre. Rien de ce qu'elle voit n'est envoyé.</li>
+    <li>Connexion Google, avec accès aux seuls fichiers qu'elle crée dans votre Drive, pour créer, lire et modifier votre Sheet.</li>
+    <li>Accès au site d'une boutique, demandé un site à la fois quand vous cliquez, pour y lire vos commandes, trouver la photo d'un vêtement ou le vérifier.</li>
+    <li>Accès aux cadres de Sizebay, demandé une fois depuis le panneau des tailles, pour les boutiques qui affichent leur guide des tailles avec Sizebay.</li>
+    <li>L'import Gmail ne demande aucune autorisation Gmail. Il lit l'onglet Gmail qu'il ouvre, comme vous le feriez.</li>
+  </ul>
+
+  <h2 id="fr-trouble">En cas de problème</h2>
+  <h3>Pas de bouton sur une page produit.</h3>
+  <p>Faites un clic droit sur la page et choisissez « What's my size? sur cette page ». Si vous avez masqué le bouton sur ce site, retirez-le des Boutiques masquées dans les Options.</p>
+  <h3>Le panneau ne propose pas de taille.</h3>
+  <p>La boutique affiche peut-être son guide des tailles seulement en image, ou pas du tout. Ou vous n'avez pas encore de vêtement de ce type : ajoutez-en un avec Ajouter à ma garde-robe, une page de commandes ou à la main.</p>
+  <h3>Le modèle intégré à Chrome ne peut pas fonctionner.</h3>
+  <p>L'ordinateur ne remplit pas les conditions ci-dessus, ou manque d'espace disque. L'import Gmail y est désactivé ; les pages produit, les pages de commandes et l'ajout à la main fonctionnent toujours.</p>
+  <h3>Gmail me demande de me connecter, ou montre le mauvais compte.</h3>
+  <p>Connectez-vous dans l'onglet Gmail ouvert par l'import, et l'import continue tout seul. Pour un autre compte, appuyez sur Pas ce compte ?</p>
+  <h3>L'extension dit que je suis déconnecté.</h3>
+  <p>Ouvrez Mise en route depuis les Options et reconnectez-vous avec Google.</p>
+  <h3>Mon Sheet a disparu.</h3>
+  <p>S'il a été supprimé, l'extension en crée un nouveau et vous prévient. L'ancien reste quelque temps dans la corbeille de Drive ; restaurez-le pour recopier ses lignes.</p>
+  <p>Toujours bloqué ? Voyez la page <a href="/support#fr">Assistance</a>.</p>
+  </div>
+
+  <footer><a href="/">What's my size?</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · By <a href="https://alephb.uk">AlephB</a> · <a href="mailto:contact@alephb.uk">contact@alephb.uk</a></footer>
+</main>
+</body>
+</html>

@@ -108,3 +108,4 @@ footer a.alephb:hover, footer a[href^="mailto:"]:hover { text-decoration: underl
   .steps, .grid3 { grid-template-columns: 1fr; }
   section { padding-block: 56px; }
 }
+.steps + .more { margin-top: 24px; font-size: 16px; }
